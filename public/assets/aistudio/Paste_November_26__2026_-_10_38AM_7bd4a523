@@ -1,0 +1,1815 @@
+Master Development Prompt – Real Estate Development Monthly MIS Application
+For a real estate development company, I would recommend developing an integrated Financial, Commercial, Construction and Project Performance MIS application, rather than a conventional financial reporting dashboard.
+
+The application should serve the Board of Directors, CEO, CFO, Finance Department, Project Managers, Sales Department and other senior management personnel through a single reporting platform accessible on desktop, web and mobile devices.
+
+One important consideration is that a Trial Balance (TB) alone cannot provide reliable information about physical construction completion, unit-wise sales, customer collection schedules, future contractual commitments or project milestones. The application should therefore use the TB as its primary financial data source and supplement it with operational data through standard Excel templates or direct ERP integration.
+
+The system should follow a principle of upload once, map once, validate automatically and generate the complete monthly MIS with minimum manual intervention.
+1. Proposed management dashboard
+The following illustrates the type of consolidated management dashboard that the application should generate.
+Real Estate Development | Executive MIS
+November 2026 · Consolidated portfolio
+Illustrative data
+
+
+Total development valueOMR 125M
+
+Contracted salesOMR 78.5M
+62.8% of GDV
+
+Customer collectionsOMR 52.4M
+66.8% of sales
+
+Available cashOMR 8.2M
+
+Forecast project margin23.4%
+
+Forecast cost overrun4.2%
+
+Active projects4
+
+Units sold628 / 1,000
+
+Overdue receivablesOMR 3.6M
+
+
+
+Monthly cash flow performance
+OMR million
+
+Cash inflow
+
+Cash outflow
+
+
+02468JunJulAugSepOctNov
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Project construction performance
+Project
+Actual / Planned
+Marina Residences
+
+75% / 80%
+
+
+
+
+Garden Villas
+
+48% / 45%
+
+
+
+
+Business Heights
+
+32% / 40%
+
+
+
+
+Palm Waterfront
+
+20% / 22%
+
+
+
+
+
+Portfolio unit inventory
+
+
+Sold
+
+628
+
+
+Reserved
+
+64
+
+
+Available
+
+308
+
+
+
+
+Management exception alerts
+Business Heights – construction delay
+8 percentage points behind approved plan.
+
+Marina Residences – cost overrun risk
+Forecast final cost exceeds approved budget.
+
+Customer collection follow-up
+OMR 3.6 million overdue across the portfolio.
+
+
+All the above figures are illustrative. In the actual application, every indicator should be clickable, allowing management to drill down from consolidated figures to individual projects, units, customers, contractors and accounting transactions, subject to user access permissions.
+
+2. Detailed master prompt for application development
+The following prompt can be provided directly to an AI coding platform, software development company or internal IT development team. It covers financial reporting, real estate industry requirements, internal controls, forecasting, project monitoring and management decision-making.
+MASTER DEVELOPMENT PROMPT
+Integrated Real Estate Development – Monthly MIS, Financial Analytics and Project Performance Management Application
+1. Role and development objective
+Act as a senior enterprise software architect, full-stack developer, Chartered Accountant, CFO, real estate development financial controller, project management specialist, business intelligence expert and UI/UX designer with extensive experience in developing enterprise financial and management reporting applications.
+
+Develop a fully functional, secure, scalable, configurable and production-ready Monthly Management Information System (MIS) specifically designed for real estate development companies.
+
+The application must be accessible through:
+- Windows and macOS desktop applications.
+- Web browsers.
+- Android mobile devices.
+- iOS mobile devices.
+- Tablets and other compatible devices.
+The application must provide a consolidated management reporting platform integrating financial, commercial, construction, sales, customer collection, procurement, treasury, budgeting, planning and risk management information.
+
+The primary objective is to allow users to upload monthly Trial Balances and associated operational data and automatically generate comprehensive management reports, dashboards, financial statements, project profitability analysis, cash flow forecasts, variance analysis, performance indicators and management exception reports.
+
+Do not develop merely a demonstration dashboard. Develop an operational application with a functional database, calculation engine, data validation, reporting engine, security controls and audit trails.
+
+2. Fundamental application requirements
+The application must support:
+- Single-company and multi-company environments.
+- Multiple legal entities and project-specific SPVs.
+- Multiple real estate development projects.
+- Multiple phases, buildings, blocks, towers, floors and units.
+- Residential, commercial, industrial, hospitality, mixed-use and master development projects.
+- Freehold, leasehold and joint venture developments.
+- Multiple currencies and exchange rates.
+- Configurable financial years and reporting periods.
+- Monthly, quarterly, year-to-date and annual reporting.
+- Project inception-to-date reporting.
+- Consolidated group reporting.
+- Intercompany eliminations.
+- Historical data preservation.
+- Actual, budget, forecast and revised budget comparisons.
+- User-defined reporting dimensions.
+- Unlimited reporting periods, subject to infrastructure capacity.
+Use OMR as the default reporting currency, with three decimal places for accounting amounts, while allowing other currencies and their respective decimal precision.
+
+Provide options to display reports in actual amounts, thousands or millions.
+
+3. Master data and initial configuration
+Create a comprehensive master configuration module containing:
+1. Company and legal entity master.
+2. Project master.
+3. Project phase and building master.
+4. Property and unit master.
+5. Chart of accounts.
+6. Cost centre master.
+7. Profit centre master.
+8. Work Breakdown Structure (WBS).
+9. Cost Breakdown Structure (CBS).
+10. Department master.
+11. Customer master.
+12. Supplier and contractor master.
+13. Bank account master.
+14. Loan and financing facility master.
+15. Budget category master.
+16. Tax code master.
+17. Currency and exchange rate master.
+18. Payment plan master.
+19. User and approval hierarchy master.
+20. Reporting calendar and financial year master.
+21. KPI definitions and threshold master.
+Allow users to configure project attributes including land area, gross floor area, built-up area, net saleable area, number of units, development type, commencement date, planned completion date, expected handover date, original development budget, target sales value and financing structure.
+
+Support configurable area measurements in square metres and square feet.
+
+4. Trial Balance upload and accounting data integration
+Provide an intuitive drag-and-drop interface for uploading Trial Balances in Excel, CSV and other supported structured formats.
+
+Support different ERP and accounting system layouts through a configurable column-mapping wizard.
+
+The standard Trial Balance template should include:
+- Company code.
+- Reporting period.
+- GL account code.
+- GL account description.
+- Opening debit.
+- Opening credit.
+- Period debit movement.
+- Period credit movement.
+- Closing debit.
+- Closing credit.
+- Project code.
+- Cost centre.
+- Profit centre.
+- Department.
+- Currency.
+- Exchange rate.
+- Additional configurable dimensions.
+Allow alternative formats, including signed net balances, cumulative Trial Balances and monthly movement Trial Balances.
+
+The application should automatically:
+- Identify column headings.
+- Detect debit and credit conventions.
+- Validate opening and closing balances.
+- Validate total debits against total credits.
+- Validate opening balances plus movements against closing balances.
+- Identify duplicate files and transactions.
+- Identify missing project codes.
+- Identify unmapped GL accounts.
+- Identify invalid dates and reporting periods.
+- Detect inconsistencies with previous reporting periods.
+- Validate currency conversion.
+- Identify abnormal debit or credit balances.
+- Highlight unusual account movements.
+- Identify possible missing accruals or unexpected reversals for review.
+- Generate a detailed data quality report.
+Create a reusable GL mapping engine.
+
+Once an account is mapped, automatically apply the approved mapping in subsequent reporting periods unless changed by an authorized user.
+
+Support mapping of a single GL account to different reporting categories based on project, cost centre, transaction attributes or approved allocation rules.
+
+Provide a mapping history and version control.
+
+Do not silently assign unmapped accounts to arbitrary reporting categories.
+
+Prevent final publication of materially unreconciled reports.
+
+Support optional general ledger transaction uploads for detailed drill-down and transaction-level cash flow analysis.
+
+Provide configurable integration capability for SAP, Oracle, Microsoft Dynamics, Tally, Odoo, Zoho Books and other accounting systems through supported APIs or import mechanisms.
+
+Do not assume that all ERP systems have identical integration capabilities.
+
+5. Supplementary operational data uploads
+The system must not assume that all operational information can be derived from the Trial Balance.
+
+Provide downloadable, preformatted Excel templates for:
+- Project master information.
+- Unit inventory and availability.
+- Sales bookings and executed sale agreements.
+- Customer payment plans.
+- Customer invoices and installment schedules.
+- Customer collections.
+- Customer receivables and aging.
+- Sales cancellations and refunds.
+- Construction progress.
+- Project baseline schedules and revised schedules.
+- Original and revised project budgets.
+- Project cash flow forecasts.
+- Purchase orders and subcontract commitments.
+- Contractor payment certificates.
+- Retention balances.
+- Contractor advance payments.
+- Approved and pending variation orders.
+- Supplier and contractor outstanding balances.
+- Bank balances and restricted funds.
+- Project escrow accounts.
+- Loans and financing facilities.
+- Debt repayment schedules.
+- Bank guarantees and performance bonds.
+- Capital expenditure commitments.
+- Project handover status.
+- Project risks and legal matters.
+- Warranty and defects liability information.
+Each template must contain instructions, mandatory field indicators, sample records and validation rules.
+
+Allow information to be uploaded through Excel, entered manually, received through APIs or synchronized from authorized external systems.
+
+Identify the source, upload date, responsible department, reporting cut-off and verification status of each dataset.
+
+Where information is unavailable, display “Data not available” instead of assuming zero or generating fictitious figures.
+
+Show a data completeness percentage for each reporting module.
+
+6. Executive management dashboard
+Develop an interactive executive dashboard showing the overall financial and operational health of the company.
+
+Include the following major indicators:
+
+Financial performance
+- Revenue for the month and year to date.
+- Gross profit and gross profit margin.
+- EBITDA and EBITDA margin.
+- Operating profit.
+- Net profit.
+- Total assets and liabilities.
+- Shareholders’ equity.
+- Working capital.
+- Total debt and net debt.
+- Unrestricted cash balance.
+- Restricted cash and escrow balances.
+- Operating cash flow.
+- Free cash flow, using a disclosed definition.
+- Return on invested capital.
+Commercial performance
+- Gross Development Value (GDV).
+- Total saleable inventory value.
+- Total contracted sales.
+- Monthly net sales.
+- Sales backlog.
+- Units sold and available.
+- Average selling price.
+- Sales absorption rate.
+- Customer collections.
+- Collection efficiency.
+- Overdue receivables.
+- Cancellation rate.
+Project performance
+- Number of active projects.
+- Project completion percentages.
+- Planned versus actual progress.
+- Project cost incurred.
+- Committed costs.
+- Estimated cost to complete.
+- Forecast final development cost.
+- Budget overruns and savings.
+- Forecast project profitability.
+- Expected project completion dates.
+- Project funding requirements.
+- Project risk rating.
+Allow users to filter by company, project, phase, property type, reporting period and currency.
+
+Include monthly trends, comparative charts, variance waterfalls, cash flow charts, project heat maps, sales funnels and graphical progress indicators.
+
+All charts and KPI cards must support meaningful drill-down functionality where underlying data is available.
+
+7. Automated financial statements
+Generate the following financial reports from approved Trial Balance mappings:
+- Statement of Financial Position.
+- Statement of Profit or Loss.
+- Statement of Comprehensive Income, where applicable.
+- Statement of Cash Flows.
+- Statement of Changes in Equity.
+- Detailed operating expenditure analysis.
+- Administrative expenditure analysis.
+- Finance cost analysis.
+- Development expenditure analysis.
+- Working capital movement.
+- Project-wise profitability statement.
+- Company-wise and consolidated financial statements.
+- Related-party and intercompany balance reports.
+Provide comparative columns for:
+- Current month actual.
+- Previous month actual.
+- Corresponding month of the previous year.
+- Current month budget.
+- Monthly variance amount.
+- Monthly variance percentage.
+- Year-to-date actual.
+- Year-to-date budget.
+- Previous year-to-date actual.
+- Full-year approved budget.
+- Latest full-year forecast.
+- Full-year expected variance.
+Allow flexible reporting hierarchies, subtotals and presentation formats.
+
+Support applicable IFRS-based accounting classifications.
+
+Maintain a distinction between management reporting adjustments and statutory accounting records.
+
+8. Cash flow and treasury management
+Develop a comprehensive cash flow management module.
+
+Generate historical cash flow statements using the indirect method and direct-method cash flow reports where sufficient transaction-level information is available.
+
+Where direct cash flow cannot be reliably derived from Trial Balance information, require bank transaction details, general ledger transactions or approved cash flow classifications.
+
+Classify cash flows under:
+
+Operating activities
+- Customer collections.
+- Contractor and subcontractor payments.
+- Supplier payments.
+- Employee costs.
+- Administrative expenses.
+- Land acquisition and development payments classified according to their accounting nature.
+- Tax and statutory payments.
+- Other operating receipts and payments.
+Investing activities
+- Acquisition and disposal of assets held for investment or operational use.
+- Investment property expenditure, where appropriately classified.
+- Investment acquisitions and disposals.
+- Other capital investments.
+Financing activities
+- Shareholder capital contributions.
+- Shareholder loans.
+- Bank loan drawdowns.
+- Loan repayments.
+- Dividend payments.
+- Financing-related cash flows based on the applicable accounting policy.
+Develop treasury reports covering:
+- Daily and monthly bank balances.
+- Bank-wise cash position.
+- Company-wise and project-wise cash position.
+- Unrestricted cash.
+- Escrow and restricted funds.
+- Cash available for operational deployment.
+- Undrawn committed financing facilities.
+- Minimum liquidity requirements.
+- Upcoming debt repayments.
+- Interest payment obligations.
+- Banking covenant monitoring.
+- Bank guarantees and expiry dates.
+- Funding gaps.
+- Cash burn rate.
+- Cash runway, where meaningful.
+Generate:
+- Rolling 13-week cash flow forecast.
+- Rolling 12-month forecast.
+- Rolling 24-month forecast.
+- Project life-cycle cash flow.
+- Actual versus forecast cash flow.
+- Monthly funding requirements.
+- Cash surplus and deficit analysis.
+- Peak project funding requirement.
+Allow forecasts to incorporate customer installment schedules, expected sales, planned contractor payments, procurement commitments, loan drawdowns, debt service, tax payments and overheads.
+
+Avoid double-counting obligations or collections across different source schedules.
+
+Display alerts when forecast unrestricted cash falls below the approved minimum liquidity threshold.
+
+9. Project sales and commercial performance
+Develop a dedicated sales analytics module covering the full sales lifecycle.
+
+Maintain unit-level information including:
+- Project, building and unit number.
+- Property type.
+- Unit size and saleable area.
+- List price.
+- Approved selling price.
+- Contracted selling price.
+- Discount.
+- Sales agent or broker.
+- Customer details.
+- Booking date.
+- Sale agreement date.
+- Payment plan.
+- Unit status.
+- Handover date.
+- Cancellation and resale history.
+Support the following statuses:
+
+Available, reserved, booked, contracted, sold, cancelled, blocked, handed over and other configurable statuses.
+
+Prevent duplicate counting of units across statuses.
+
+Generate reports covering:
+- Monthly gross and net sales.
+- Year-to-date sales.
+- Project inception-to-date sales.
+- Units sold versus target.
+- Sales value versus target.
+- Sales velocity.
+- Sales absorption.
+- Sales conversion rate, where lead data is available.
+- Average selling price per unit.
+- Selling price per square metre or square foot.
+- Selling price versus approved price.
+- Discount analysis.
+- Broker commissions.
+- Direct versus broker sales.
+- Property-type-wise sales.
+- Customer concentration.
+- Sales cancellations.
+- Refund obligations.
+- Available inventory value.
+- Unsold inventory aging.
+- Remaining project GDV.
+- Expected future sales.
+- Sales pipeline and weighted pipeline value.
+Develop a visual unit availability matrix showing floor-wise and building-wise availability.
+
+Provide profitability analysis by individual unit where reliable unit cost allocations are available.
+
+Maintain a clear distinction between bookings, legally contracted sales, accounting revenue recognition, invoicing and cash collections.
+
+10. Customer collection and receivables management
+Develop a comprehensive customer collection monitoring module.
+
+Track:
+- Contracted sales value.
+- Installments scheduled.
+- Installments due.
+- Amount billed.
+- Amount collected.
+- Customer advances.
+- Unallocated receipts.
+- Outstanding billed receivables.
+- Overdue installments.
+- Future installments.
+- Customer refunds.
+- Disputed balances.
+- Rescheduled payment plans.
+- Expected credit loss provisions.
+Provide aging categories:
+- Not yet due.
+- 1–30 days overdue.
+- 31–60 days.
+- 61–90 days.
+- 91–180 days.
+- 181–365 days.
+- Over 365 days.
+Allow configurable aging buckets.
+
+Generate customer-wise, unit-wise, project-wise and consolidated collection reports.
+
+Calculate separately:
+- Collections as a percentage of contracted sales.
+- Collection efficiency against amounts contractually due.
+- Current-month collection target achievement.
+- Overdue receivables ratio.
+- Customer default and cancellation trends.
+- Days sales outstanding, where meaningful.
+Show collection schedules for the next 30, 60, 90, 180 and 365 days.
+
+Identify high-risk customers using transparent, configurable rules based on overdue balances, payment history, repeated defaults and other approved factors.
+
+Provide follow-up notes, responsible collection officers and collection action plans.
+
+Reconcile customer subledger balances with the corresponding Trial Balance accounts.
+
+Distinguish trade receivables, contract assets, contract liabilities and customer advances.
+
+11. Construction progress and project planning
+Develop a project monitoring module integrating physical construction progress with financial performance.
+
+Support project schedules imported from Excel, Primavera P6, Microsoft Project or other structured project planning exports.
+
+Track:
+- Original planned commencement and completion dates.
+- Current approved baseline schedule.
+- Actual commencement and completion dates.
+- Forecast completion date.
+- Project phases.
+- WBS activities.
+- Approved activity weightages.
+- Planned progress.
+- Actual physical progress.
+- Certified progress.
+- Financial progress.
+- Milestone completion.
+- Critical path activities, where scheduling data is sufficient.
+- Delayed activities.
+- Contractor-wise progress.
+- Time extensions.
+- Remaining duration.
+- Handover readiness.
+Provide construction stage monitoring including:
+- Land acquisition.
+- Design and consultancy.
+- Regulatory approvals.
+- Mobilization.
+- Excavation.
+- Foundation.
+- Structural works.
+- MEP works.
+- Architectural finishing.
+- Infrastructure and external works.
+- Testing and commissioning.
+- Completion certification.
+- Handover.
+- Defects liability period.
+Calculate overall project progress using approved activity weightages rather than a simple average of unrelated construction activities.
+
+Maintain separate indicators for physical progress, certified progress and financial progress.
+
+Generate:
+- Planned versus actual S-curves.
+- Gantt charts.
+- Milestone tracking.
+- Project delay analysis.
+- Forecast completion dates.
+- Construction productivity indicators.
+- Progress photographs with date and project references.
+- Delay reasons and responsibility analysis.
+- Recovery action plans.
+Where reliable Earned Value Management data exists, calculate:
+- Planned Value (PV).
+- Earned Value (EV).
+- Actual Cost (AC).
+- Schedule Variance (SV).
+- Cost Variance (CV).
+- Schedule Performance Index (SPI).
+- Cost Performance Index (CPI).
+- Estimate at Completion (EAC).
+- Estimate to Complete (ETC).
+- Variance at Completion (VAC).
+Do not infer physical construction completion solely from accounting expenditure.
+
+12. Project budgeting and cost control
+Develop a comprehensive project budgeting module covering the complete development lifecycle.
+
+Allow budgets by project, phase, building, WBS, cost category, contractor and reporting period.
+
+Include cost categories such as:
+- Land acquisition.
+- Land registration and legal costs.
+- Design and architectural costs.
+- Engineering consultancy.
+- Regulatory approvals and permits.
+- Enabling works.
+- Civil and structural construction.
+- Mechanical, electrical and plumbing works.
+- Infrastructure.
+- External development and landscaping.
+- Project management.
+- Contractor preliminaries.
+- Marketing and sales expenditure.
+- Broker commissions.
+- Borrowing costs.
+- Insurance.
+- Contingency.
+- Development overheads.
+- Handover and warranty obligations.
+Maintain separate versions for:
+- Original feasibility budget.
+- Original approved development budget.
+- Revised approved budget.
+- Latest forecast.
+- Approved budget transfers.
+- Pending budget amendments.
+Track for every budget line:
+- Original budget.
+- Approved budget revisions.
+- Current approved budget.
+- Actual incurred cost.
+- Accrued cost.
+- Certified cost.
+- Paid cost.
+- Outstanding contractual commitments.
+- Approved variation orders.
+- Pending variation orders.
+- Uncommitted estimated future costs.
+- Remaining contingency.
+- Estimated cost to complete.
+- Forecast final cost.
+- Budget variance.
+- Forecast cost overrun or saving.
+Ensure that incurred costs, accruals, certified costs, advances and commitments are reconciled without double-counting.
+
+Generate budget versus actual versus committed versus forecast reports.
+
+Allow automatic and manual explanations for material variances, including:
+- Price variance.
+- Quantity variance.
+- Scope variation.
+- Timing variance.
+- Contractor inefficiency.
+- Inflation.
+- Foreign exchange variance.
+- Design changes.
+- Regulatory changes.
+- Financing cost variance.
+- Budget estimation error.
+Provide variance thresholds configurable by amount, percentage, project and cost category.
+
+13. Procurement, contractors and variation orders
+Develop a procurement and contract monitoring module.
+
+Track:
+- Tendered contract value.
+- Original awarded contract value.
+- Approved variations.
+- Pending variations.
+- Revised contract value.
+- Work certified.
+- Amount invoiced.
+- Amount paid.
+- Advance payments.
+- Advance recovery.
+- Retention withheld.
+- Retention released.
+- Outstanding certified payments.
+- Uncertified work estimates.
+- Remaining contract commitments.
+- Claims and disputes.
+- Liquidated damages, where applicable.
+- Performance guarantees.
+- Advance payment guarantees.
+- Guarantee expiry dates.
+Provide contractor-wise and project-wise exposure reports.
+
+Create a variation order register with:
+- Variation reference.
+- Description.
+- Reason.
+- Requested amount.
+- Assessed amount.
+- Approved amount.
+- Approval status.
+- Cost impact.
+- Schedule impact.
+- Responsible department.
+- Supporting documents.
+Track pending variation orders separately from approved contractual commitments and incorporate probable exposure in forecasts using approved assumptions.
+
+Generate alerts for excessive variation orders, expired guarantees, overdue contractor payments and contracts approaching their approved limits.
+
+14. Project profitability and feasibility analysis
+Develop a project profitability and feasibility analysis engine.
+
+Calculate:
+- Original GDV.
+- Revised GDV.
+- Actual contracted sales.
+- Expected sales from unsold units.
+- Forecast total net sales value.
+- Land cost.
+- Direct development cost.
+- Indirect development cost.
+- Allocated project overheads.
+- Finance cost.
+- Total development cost.
+- Forecast final project cost.
+- Gross development profit.
+- Development profit margin.
+- Profit on cost.
+- Project return on investment.
+- Equity return.
+- Project IRR.
+- Equity IRR.
+- Net Present Value (NPV).
+- Payback period.
+- Equity multiple.
+- Peak funding requirement.
+- Break-even sales value.
+- Break-even selling price.
+- Break-even units, using appropriate assumptions.
+Provide comparisons between:
+- Original project feasibility.
+- Latest approved feasibility.
+- Actual performance to date.
+- Latest forecast at completion.
+Develop a profitability bridge explaining changes caused by sales prices, sales volumes, discounts, construction costs, land costs, financing costs, project delays and other factors.
+
+Support approved cost allocation methods based on saleable area, direct attribution, relative sales value or other justified allocation drivers.
+
+Allow management to simulate project viability before approving additional investment or development phases.
+
+Clearly disclose assumptions used in all feasibility calculations.
+
+15. Revenue recognition and accounting compliance
+Develop configurable accounting analysis and validation features supporting applicable IFRS requirements.
+
+Include:
+- IFRS 15 revenue recognition.
+- Performance obligation assessment.
+- Over-time versus point-in-time revenue recognition.
+- Contract assets and contract liabilities.
+- Customer advances.
+- IAS 2 development inventory and work-in-progress.
+- Inventory net realizable value assessment.
+- IAS 23 borrowing cost capitalization.
+- IAS 40 investment property, where applicable.
+- IAS 16 property, plant and equipment.
+- IFRS 9 expected credit loss analysis.
+- IAS 36 impairment assessment, where applicable.
+- IAS 37 provisions and contingent liabilities.
+- IAS 7 cash flow classification.
+- IFRS 16 lease accounting, where applicable.
+Do not assume that all real estate sales qualify for over-time revenue recognition.
+
+Require approved accounting policies and contract-specific assessments.
+
+Where a cost-to-cost method is appropriate, use eligible costs and reliable estimated total costs, subject to the applicable accounting policy.
+
+Provide reconciliation between:
+- Contracted sales.
+- Revenue recognized.
+- Amount invoiced.
+- Cash collected.
+- Contract assets.
+- Contract liabilities.
+- Receivables.
+- Development costs incurred.
+- Cost of sales recognized.
+- Closing development inventory.
+Flag potential accounting exceptions for professional review rather than automatically changing accounting treatments or posting unapproved journal entries.
+
+16. Real estate inventory and work-in-progress
+Develop an inventory module covering:
+- Land held for development.
+- Development work-in-progress.
+- Completed unsold properties.
+- Properties under construction.
+- Units reserved or contracted.
+- Completed units awaiting handover.
+- Investment properties separately classified where applicable.
+Generate a development inventory movement schedule showing:
+- Opening inventory.
+- Development additions.
+- Capitalized borrowing costs.
+- Transfers between inventory categories.
+- Cost of sales.
+- Write-downs and reversals.
+- Other approved adjustments.
+- Closing inventory.
+Provide inventory reconciliation with the Trial Balance.
+
+Calculate:
+- Development cost per square metre.
+- Land cost per saleable square metre.
+- Construction cost per built-up square metre.
+- Total cost per unit.
+- Forecast selling price per unit.
+- Expected margin per unit.
+- Completed inventory holding period.
+- Unsold inventory aging.
+- Estimated net realizable value.
+- Potential inventory write-down exposure.
+Maintain distinct accounting classifications for development inventory, investment property and owner-occupied property.
+
+17. Loans, financing and banking covenants
+Develop a debt and financing management module.
+
+Track:
+- Lender name.
+- Facility type.
+- Approved facility amount.
+- Amount drawn.
+- Amount available for drawdown.
+- Outstanding principal.
+- Interest rate.
+- Benchmark rate and margin.
+- Fixed or floating rate.
+- Loan commencement date.
+- Maturity date.
+- Repayment schedule.
+- Interest obligations.
+- Security and collateral.
+- Facility conditions.
+- Financial covenants.
+- Restricted balances.
+- Financing fees.
+- Borrowing costs capitalized.
+- Borrowing costs expensed.
+Calculate:
+- Debt-to-equity ratio.
+- Loan-to-value ratio.
+- Loan-to-cost ratio.
+- Interest coverage ratio.
+- Debt service coverage ratio.
+- Net debt.
+- Weighted average borrowing cost.
+- Covenant headroom.
+- Debt maturity concentration.
+- Financing facility utilization.
+Allow covenant calculations to follow the definitions contained in each financing agreement.
+
+Generate debt maturity charts and financing cost forecasts.
+
+Identify upcoming refinancing requirements and potential covenant breaches.
+
+18. Corporate overhead and departmental performance
+Provide department-wise financial performance analysis for:
+- Finance.
+- Administration.
+- Human resources.
+- Sales and marketing.
+- Legal and compliance.
+- Procurement.
+- Engineering.
+- Project management.
+- Information technology.
+- Executive management.
+Track employee costs, administrative costs, professional fees, marketing expenses, office costs and other overheads.
+
+Generate departmental budget variance reports.
+
+Support configurable overhead allocation to projects using approved allocation bases such as headcount, employee time, project value, cost incurred, saleable area or direct attribution.
+
+Avoid inappropriate capitalization of costs that should be expensed.
+
+Show corporate profitability separately from project-level development profitability.
+
+19. Budgeting, forecasting and scenario planning
+Create an integrated planning and forecasting engine.
+
+Support:
+- Annual corporate budgets.
+- Project life-cycle budgets.
+- Monthly phased budgets.
+- Rolling forecasts.
+- Latest estimate forecasts.
+- Multi-year business plans.
+- Long-term development plans.
+- Financial statement forecasts.
+- Cash flow forecasts.
+- Project funding forecasts.
+Develop base-case, optimistic, pessimistic and user-defined scenarios.
+
+Allow users to simulate:
+- Sales price increases or decreases.
+- Sales velocity changes.
+- Customer collection delays.
+- Construction cost escalation.
+- Construction delays.
+- Interest rate changes.
+- Land cost increases.
+- Contractor claims.
+- Foreign exchange movements.
+- Financing availability.
+- Sales cancellations.
+- Changes to project commencement dates.
+- Changes to development phasing.
+- Tax and regulatory cost assumptions.
+Automatically calculate the impact on:
+- Project profitability.
+- Cash flow.
+- Funding requirements.
+- IRR and NPV.
+- Debt covenants.
+- Expected completion dates.
+- Group financial performance.
+Include sensitivity tables, waterfall charts and scenario comparison dashboards.
+
+Prevent scenario assumptions from overwriting approved budgets or historical actual data.
+
+20. Risk management and exception reporting
+Develop an integrated project and corporate risk register.
+
+Capture:
+- Risk description.
+- Risk category.
+- Project.
+- Probability.
+- Financial impact.
+- Schedule impact.
+- Risk owner.
+- Mitigation action.
+- Target resolution date.
+- Residual risk.
+- Status.
+- Supporting evidence.
+Monitor financial, liquidity, construction, sales, market, regulatory, contractor, legal, environmental, health and safety and operational risks.
+
+Provide automatic exception alerts for:
+- Material budget overruns.
+- Forecast losses.
+- Cash shortages.
+- Negative project cash flows.
+- Delayed construction milestones.
+- Below-target sales.
+- High cancellation rates.
+- Overdue customer installments.
+- Contractor claims.
+- Delayed handovers.
+- Potential inventory write-downs.
+- Covenant breaches.
+- Expiring bank guarantees.
+- Expiring regulatory approvals.
+- Material Trial Balance inconsistencies.
+- Missing operational data.
+- Significant unapproved commitments.
+Classify alerts using configurable red, amber and green thresholds.
+
+Allow assignment of exceptions to responsible employees with action dates and resolution tracking.
+
+21. Industry-specific operational and strategic indicators
+Include additional real estate development indicators, where applicable:
+- Gross floor area versus approved development area.
+- Net saleable area efficiency.
+- Land utilization.
+- Selling price per square metre.
+- Construction cost per square metre.
+- Land cost as a percentage of GDV.
+- Development margin.
+- Profit on development cost.
+- Inventory absorption.
+- Inventory months of supply.
+- Time from booking to sale agreement.
+- Time from completion to handover.
+- Customer satisfaction.
+- Handover defects per unit.
+- Average defect resolution time.
+- Warranty claims.
+- Contractor productivity.
+- Health and safety incidents.
+- Lost-time injury frequency rate.
+- Regulatory approval status.
+- Project sustainability targets.
+- Energy and water efficiency indicators.
+- Waste management performance.
+For companies retaining income-generating real estate, provide an optional module covering:
+- Rental income.
+- Occupancy rate.
+- Lease expiry profile.
+- Weighted average lease expiry.
+- Rental arrears.
+- Net operating income.
+- Rental yield.
+- Capitalization rate.
+- Tenant concentration.
+- Operating expense ratio.
+- Lease incentives.
+- Property management costs.
+Do not include irrelevant indicators in dashboards for projects to which they do not apply.
+
+22. KPI calculation engine
+Create a centralized, version-controlled KPI calculation engine with configurable definitions and documented calculation logic.
+
+Use the following standard definitions unless an approved alternative is configured:
+1. Gross profit margin = Gross profit ÷ Revenue × 100.
+2. EBITDA margin = EBITDA ÷ Revenue × 100.
+3. Project development margin = Forecast project profit ÷ Forecast net project sales × 100.
+4. Profit on cost = Forecast project profit ÷ Forecast total development cost × 100.
+5. Unit sell-through rate = Net contracted units ÷ Total saleable units × 100.
+6. Sales target achievement = Actual net sales ÷ Sales target × 100.
+7. Collection efficiency = Collections allocated against amounts due by the relevant cut-off ÷ Amounts due on the same basis × 100.
+8. Collection against contracted sales = Net allocated customer collections ÷ Net contracted sales × 100.
+9. Overdue receivables ratio = Overdue billed receivables ÷ Total outstanding billed receivables × 100.
+10. Construction progress variance = Actual weighted physical progress minus Planned weighted physical progress, expressed in percentage points.
+11. Financial progress = Eligible cumulative development cost incurred ÷ Latest estimated total development cost × 100.
+12. Forecast final cost = Actual incurred cost plus Remaining estimated cost to complete.
+13. Forecast cost overrun = Forecast final cost minus Current approved budget.
+14. Forecast cost overrun percentage = Forecast cost overrun ÷ Current approved budget × 100.
+15. Schedule Performance Index = EV ÷ PV.
+16. Cost Performance Index = EV ÷ AC.
+17. Schedule Variance = EV minus PV.
+18. Cost Variance = EV minus AC.
+19. Variance at Completion = Budget at Completion minus Estimate at Completion.
+20. Debt service coverage ratio = Cash flow available for debt service ÷ Scheduled debt service, subject to facility definitions.
+21. Loan-to-value ratio = Applicable outstanding debt ÷ Eligible property value × 100.
+22. Loan-to-cost ratio = Applicable project debt ÷ Eligible total project cost × 100.
+23. Net debt = Interest-bearing debt minus Eligible cash and cash equivalents, excluding unavailable restricted balances where appropriate.
+24. Current ratio = Current assets ÷ Current liabilities.
+25. Quick ratio = Eligible liquid current assets ÷ Current liabilities.
+26. Cost per saleable square metre = Applicable development cost ÷ Net saleable area.
+27. Average selling price per square metre = Net contracted sales value ÷ Corresponding contracted saleable area.
+28. Cancellation rate = Cancelled contracted units ÷ Relevant gross contracted units for the defined cohort × 100.
+29. Equity multiple = Total equity distributions and residual equity value, as applicable, ÷ Total equity invested.
+30. Project IRR and equity IRR = Calculate from respective dated cash flow streams using XIRR-equivalent methodology.
+31. NPV = Discount dated cash flows using the approved discount rate and valuation date.
+Ensure consistent time periods, currency, accounting treatment and data populations in all calculations.
+
+Handle zero denominators, unavailable inputs, negative values and non-meaningful ratios correctly.
+
+Show “N/A” where a ratio cannot be meaningfully calculated.
+
+Every KPI should provide its definition, source, calculation, reporting period, assumptions and drill-down details.
+
+23. AI-assisted management commentary
+Develop an optional AI-powered financial and operational analysis module.
+
+Automatically generate:
+- Executive summary.
+- Monthly financial highlights.
+- Key positive and negative developments.
+- Financial performance explanations.
+- Project performance commentary.
+- Sales and collection commentary.
+- Cash flow and liquidity commentary.
+- Budget variance explanations.
+- Forecast changes.
+- Key management risks.
+- Recommended management actions.
+- Suggested questions for Board meetings.
+Allow management to ask questions in natural language, such as:
+- Why has the project margin decreased this month?
+- Which project has the highest forecast cost overrun?
+- How much additional funding is required over the next six months?
+- Which customers have significant overdue balances?
+- What is the impact of a six-month construction delay?
+- Which projects are consuming cash faster than planned?
+- What is the impact of a 10% increase in construction costs?
+- Which unsold units are generating the highest potential holding costs?
+- Why is recognized revenue different from contracted sales?
+- Which financing covenants are at risk?
+The AI must use validated application data and clearly identify the supporting figures.
+
+Distinguish confirmed variance explanations from possible causes requiring management verification.
+
+Do not fabricate data, financial figures, operational facts or explanations.
+
+Allow authorized users to edit, approve and lock AI-generated commentary.
+
+Perform all financial calculations through the deterministic calculation engine, not through the language model.
+
+24. Reports and downloadable MIS packs
+Develop a comprehensive reporting centre.
+
+Allow generation and download of:
+- Full monthly management MIS pack.
+- Board of Directors presentation.
+- CEO executive summary.
+- CFO financial report.
+- Financial statements.
+- Cash flow and treasury report.
+- 13-week rolling cash flow forecast.
+- Project profitability report.
+- Project feasibility report.
+- Project budget control report.
+- Construction progress report.
+- Sales performance report.
+- Collection and receivables report.
+- Inventory report.
+- Contractor commitment report.
+- Variation order report.
+- Financing and covenant report.
+- Risk and exception report.
+- Departmental expenditure report.
+- Tax and compliance summary.
+- Year-end forecast.
+- Actual versus budget versus forecast report.
+Support exports to:
+- Excel with structured worksheets and formulas where appropriate.
+- PDF in professional print-ready format.
+- PowerPoint presentations.
+- CSV.
+- Printable management dashboard.
+- Other approved structured formats.
+Provide customizable company logo, report colors, headers, footers, page numbering, confidentiality notices, signatures and approval information.
+
+Allow users to save report templates and create custom MIS packs.
+
+Every report must show the reporting period, reporting currency, data status, generation date and approved version number.
+
+25. Monthly closing and MIS approval workflow
+Develop a structured monthly reporting workflow:
+1. Open the reporting period.
+2. Upload the Trial Balance.
+3. Validate and reconcile financial data.
+4. Upload departmental and operational data.
+5. Review missing or invalid information.
+6. Resolve GL mapping exceptions.
+7. Reconcile accounting and operational balances.
+8. Process approved management adjustments.
+9. Calculate KPIs.
+10. Generate preliminary MIS reports.
+11. Obtain departmental explanations.
+12. Review and approve forecasts.
+13. Complete finance controller review.
+14. Obtain CFO approval.
+15. Obtain final management approval.
+16. Publish and lock the MIS.
+17. Archive the approved reporting period.
+Include maker-checker controls, approval hierarchy, department-level submission deadlines and escalation reminders.
+
+Provide reporting period statuses including Draft, Submitted, Under Review, Returned for Correction, Approved, Published and Locked.
+
+Prevent unauthorized changes to approved reporting periods.
+
+Allow controlled reopening with mandatory reasons and a complete audit history.
+
+26. Oman and regional tax and regulatory configuration
+Provide configurable support suitable for Oman and other GCC jurisdictions.
+
+Include:
+- VAT output and input tax summaries.
+- Recoverable and non-recoverable input VAT.
+- VAT treatment by property type and transaction type.
+- VAT reconciliation with accounting records.
+- Corporate income tax provision tracking.
+- Deferred tax information, where applicable.
+- Withholding tax monitoring.
+- Tax payment schedules.
+- Project escrow reporting.
+- Regulatory approval and permit monitoring.
+- Statutory filing calendars.
+- Bank guarantee and insurance compliance.
+- Related-party reporting.
+Allow tax rates, exemptions, transaction classifications, filing deadlines and jurisdiction-specific requirements to be maintained by authorized users with effective dates.
+
+Do not hard-code assumptions that all property sales, rentals or construction transactions receive the same VAT treatment.
+
+Provide tax compliance alerts without automatically treating management reports as official tax returns.
+
+Regulatory configurations must be reviewed against applicable laws and official guidance before deployment.
+
+27. User roles and access permissions
+Provide role-based access control for:
+- Board members.
+- Chairman.
+- CEO.
+- CFO.
+- Finance controller.
+- Finance department.
+- Treasury department.
+- Project directors.
+- Project managers.
+- Quantity surveyors.
+- Sales department.
+- Collection department.
+- Procurement department.
+- Internal auditors.
+- External auditors.
+- System administrators.
+- Authorized external stakeholders.
+Restrict access by legal entity, project, department, reporting module, report type and permitted action.
+
+Provide separate permissions for viewing, uploading, editing, approving, exporting, publishing and administration.
+
+Allow read-only access for Board members and auditors.
+
+Maintain segregation of duties between data submission, review and final approval.
+
+Prevent unauthorized access to customer details, payroll information, banking information and commercially sensitive data.
+
+28. User interface and aesthetic requirements
+Develop a modern, premium, professional financial dashboard with responsive layouts.
+
+Provide at least five selectable aesthetic themes:
+1. Executive Navy and Gold.
+2. Corporate White and Blue.
+3. Midnight Dark Mode.
+4. Emerald Finance.
+5. Graphite and Copper.
+Allow users to switch themes without restarting the application.
+
+Provide:
+- Collapsible navigation sidebar.
+- Global search.
+- Quick access to frequently used reports.
+- Customizable dashboard widgets.
+- Saved filters.
+- Favorite reports.
+- Responsive data tables.
+- Expandable and collapsible report sections.
+- Interactive drill-down charts.
+- Adjustable font size.
+- Full-screen presentation mode.
+- Confidentiality mode to mask sensitive amounts.
+- Print-friendly layouts.
+- English and optional Arabic interface with right-to-left support.
+On mobile devices, prioritize executive KPIs, cash position, alerts, project status, sales, collections, approvals and management reports.
+
+Avoid excessive decorative elements or animations that reduce usability.
+
+Ensure consistent financial formatting, accessible contrast and clear presentation of favorable and unfavorable variances.
+
+29. Recommended technical architecture
+Use a modular, maintainable, API-first architecture with one centralized calculation engine and database.
+
+Recommended technology stack:
+
+Backend
+- Python with FastAPI.
+- REST APIs with documented endpoints.
+- SQLAlchemy or equivalent ORM.
+- Pydantic or equivalent schema validation.
+- Background processing for large imports and report generation.
+Frontend
+- React with TypeScript.
+- Responsive web interface.
+- Progressive Web Application capabilities.
+- Professional charting library.
+- High-performance data tables.
+Desktop
+- Tauri or an equivalent secure desktop wrapper using the shared frontend.
+Mobile
+- Responsive PWA initially.
+- Capacitor, React Native or equivalent technology if native Android and iOS applications are required.
+Database
+- PostgreSQL for production.
+- Appropriate database indexing.
+- Database migrations.
+- Transaction integrity.
+- Versioned financial snapshots.
+- Exact decimal data types for accounting values.
+Data processing
+- Pandas or Polars.
+- OpenPyXL or equivalent Excel handling.
+- Structured validation and reconciliation services.
+Reporting
+- Excel reporting engine.
+- PDF generation engine.
+- PowerPoint export engine.
+- Scheduled reporting capability.
+Deployment
+- Docker-based deployment.
+- Cloud hosting or on-premises deployment.
+- Configurable object storage for attachments and reports.
+- Centralized logging and monitoring.
+Select stable, compatible and appropriately licensed dependencies.
+
+Do not maintain separate financial calculation logic across desktop, web and mobile applications.
+
+Use the same backend services and approved reporting data across all platforms.
+
+30. Security, backup and data protection
+Implement enterprise-grade security including:
+- Secure authentication.
+- Multi-factor authentication.
+- Role-based authorization.
+- Project and company-level data isolation.
+- Encrypted data transmission.
+- Encryption of sensitive stored data.
+- Secure password storage.
+- Session management.
+- Configurable session timeout.
+- Login attempt protection.
+- Secure file upload validation.
+- Protection against common web application vulnerabilities.
+- Database backup.
+- Point-in-time recovery where supported.
+- Disaster recovery procedures.
+- Backup restoration testing.
+- Configurable data retention.
+- Secure secret management.
+Maintain complete audit trails for:
+- Logins.
+- File uploads.
+- Data modifications.
+- GL mapping changes.
+- Budget revisions.
+- Forecast changes.
+- Management adjustments.
+- Approvals.
+- Report generation.
+- Data exports.
+- User permission changes.
+Audit logs must be protected from unauthorized alteration.
+
+If offline desktop operation is provided, implement encrypted local storage, controlled synchronization and conflict resolution. Restrict offline access to previously authorized datasets.
+
+Do not expose confidential company data to external AI services without appropriate authorization and data protection controls.
+
+31. Application performance and reliability
+Design the application to efficiently process:
+- Large monthly Trial Balance files.
+- Hundreds of thousands of general ledger transactions.
+- Multiple years of historical data.
+- Thousands of property units.
+- Multiple concurrent users.
+- Multiple projects and group companies.
+Use asynchronous job processing for large uploads.
+
+Provide import progress indicators, processing logs and downloadable error reports.
+
+Allow users to correct validation errors without re-entering valid information.
+
+Ensure transactional data imports, duplicate prevention, reliable rollback and recovery from failed processing.
+
+All accounting calculations must use appropriate decimal precision rather than uncontrolled floating-point arithmetic.
+
+Preserve original source values and apply display rounding only at the appropriate reporting stage.
+
+32. Optional licensing and application administration
+Provide configurable commercial licensing capability if the application will be distributed to external clients.
+
+Support:
+- Trial license.
+- Full license.
+- Subscription-based license.
+- Company-based license.
+- User-based license.
+- License validity period.
+- Administrator-controlled activation.
+If device-based trials are used, maintain persistent trial history and prevent ordinary application restarts or reinstalls from resetting the trial.
+
+Do not use IP addresses as device identifiers.
+
+Prefer server-side license activation and verification where appropriate, recognizing that purely local licensing is not tamper-proof.
+
+Provide administrative controls for company onboarding, user management, license management, reporting configuration and application settings.
+
+33. Testing and quality assurance
+Create automated and manual test cases covering:
+- Trial Balance debit and credit reconciliation.
+- Opening and closing balance validation.
+- Monthly versus cumulative Trial Balance handling.
+- GL mapping accuracy.
+- Duplicate upload prevention.
+- Project allocation.
+- Financial statement reconciliation.
+- Cash flow reconciliation.
+- Customer receivable aging.
+- Collection efficiency.
+- Project cost reconciliation.
+- Contractor commitments.
+- Variation order calculations.
+- Inventory movement.
+- Revenue recognition schedules.
+- Budget variance calculations.
+- Project profitability.
+- XIRR and NPV calculations.
+- Forecast cash flow.
+- Multi-currency reporting.
+- Intercompany eliminations.
+- User access restrictions.
+- Approval workflows.
+- Report exports.
+- Backup and restoration.
+- Desktop, web and mobile responsiveness.
+Include edge cases such as negative sales, credit notes, cancelled contracts, partial collections, advance payments, revised budgets, missing project codes, zero denominators and unavailable data.
+
+Prepare an independent benchmark Excel model to validate critical financial calculations.
+
+Do not declare the application production-ready until acceptance tests and financial reconciliations have been completed successfully.
+
+34. Sample dataset and demonstration environment
+Provide a comprehensive fictional real estate development dataset containing:
+- Three legal entities.
+- Five development projects.
+- Residential, commercial and mixed-use properties.
+- At least 1,500 property units.
+- Twenty-four months of accounting and operational data.
+- Monthly Trial Balances.
+- General ledger transactions.
+- Project development budgets.
+- Sales and customer collection schedules.
+- Construction progress data.
+- Contractor commitments.
+- Bank facilities.
+- Debt schedules.
+- Variation orders.
+- Forecasts.
+- Risks and exceptions.
+All sample datasets must be internally consistent and fully reconcilable.
+
+Include examples of profitable projects, delayed projects, projects with cost overruns, projects facing liquidity shortages and completed developments.
+
+Clearly identify all demonstration data as fictional.
+
+Allow users to remove sample data before production deployment.
+
+35. Required software deliverables
+Provide the following complete deliverables:
+1. Fully functional application source code.
+2. Database schema and entity relationship diagram.
+3. Financial calculation engine.
+4. API documentation.
+5. Desktop installation packages or reproducible build instructions.
+6. Web deployment package.
+7. Mobile installation or PWA deployment instructions.
+8. Excel upload templates.
+9. Sample datasets.
+10. Data migration utilities.
+11. Automated test scripts.
+12. Financial validation workbook.
+13. User manual.
+14. System administrator manual.
+15. Installation and configuration guide.
+16. Backup and restoration guide.
+17. Financial KPI dictionary.
+18. Security configuration documentation.
+19. Dependency and version requirements.
+20. Production deployment checklist.
+21. Application maintenance and upgrade instructions.
+Provide complete working modules rather than placeholder buttons, non-functional menus or simulated reporting outputs.
+
+36. Development approach and implementation sequence
+Before beginning coding, prepare:
+- Functional requirements specification.
+- System architecture.
+- Database design.
+- Data source matrix.
+- KPI calculation dictionary.
+- Reporting hierarchy.
+- User access matrix.
+- Dashboard wireframes.
+- Development milestones.
+- Testing and acceptance criteria.
+Develop the application in logical phases:
+
+Phase 1: Core application, authentication, master data, database and Trial Balance upload.
+
+Phase 2: Financial statements, GL mapping, financial dashboard, budget comparison and reporting engine.
+
+Phase 3: Project sales, collections, inventory and customer analytics.
+
+Phase 4: Construction progress, project budgeting, contracts and cost control.
+
+Phase 5: Treasury, cash flow forecasting, financing and feasibility analysis.
+
+Phase 6: Scenario planning, risk management, AI-assisted commentary and advanced reporting.
+
+Phase 7: Desktop packaging, mobile optimization, security testing and production deployment.
+
+Maintain working functionality at the end of each phase.
+
+Do not introduce subsequent changes that break existing validated modules.
+
+37. Final acceptance criteria
+The completed application should allow a finance manager to upload a monthly Trial Balance and supporting operational schedules, validate the information and generate a comprehensive monthly MIS pack without manually rebuilding reports in Excel.
+
+Management must be able to immediately understand:
+- Whether the company is profitable.
+- Which projects are profitable or loss-making.
+- Whether construction is progressing according to plan.
+- Whether development costs remain within budget.
+- Whether sales targets are being achieved.
+- Whether customers are paying on time.
+- How much inventory remains unsold.
+- Whether sufficient cash is available.
+- How much additional project funding is required.
+- Whether financing covenants are at risk.
+- What the expected final profitability of each project is.
+- Which risks require immediate management attention.
+- What corrective actions are required and who is responsible.
+The system must prioritize financial accuracy, data integrity, ease of use, confidentiality, auditability, scalability and practical management decision-making.
+
+The final product must function as an integrated Real Estate Development Management Intelligence System rather than simply an accounting dashboard.
+
+
+
+
+
+3. Recommended application navigation structure
+I would organize the application into the following main modules to avoid overwhelming users with too many options on a single screen.
+Real Estate Management Intelligence
+Proposed application navigation
+
+
+
+Executive Dashboard
+Consolidated KPIs and management exceptions
+
+
+Data Centre
+TB uploads, GL mapping and reconciliation
+
+
+Financial Performance
+Financial statements and variance analysis
+
+
+Cash Flow & Treasury
+Liquidity, funding and cash forecasts
+
+
+Project Portfolio
+Individual project performance and profitability
+
+
+Sales & Inventory
+Bookings, pricing and unit availability
+
+
+Customer Collections
+Payment plans, aging and overdue balances
+
+
+Construction & Planning
+Progress, milestones and schedule variations
+
+
+Budget & Cost Control
+Commitments, actual costs and final cost forecasts
+
+
+Procurement & Contracts
+Contractors, payment certificates and variations
+
+
+Debt & Financing
+Loans, guarantees and covenants
+
+
+Forecasting & Feasibility
+IRR, NPV and scenario analysis
+
+
+Risk & Compliance
+Risk register and exception management
+
+
+AI Management Analyst
+Financial insights and management commentary
+
+
+Reports & MIS Packs
+Excel, PDF and PowerPoint downloads
+
+
+Monthly Closing
+Submissions, reviews and approvals
+
+
+Administration
+Users, configuration, themes and controls
+
+
+4. Which information can be generated from the Trial Balance?
+This is particularly important when finalizing the development scope. The software should minimize manual reporting without compromising the reliability of information.
+Report or indicator	TB alone sufficient?	Additional data required
+Profit and loss	Yes, after mapping	Accounting adjustments, if required
+Balance sheet	Yes, after mapping	Accounting adjustments, if required
+Project-wise accounting profitability	Conditional	Project coding and allocations
+Historical indirect cash flow	Partially	Non-cash movements and supporting schedules
+Direct cash flow	No	GL or bank transactions
+Bank balance	Generally yes	Bank reconciliation and restrictions
+Actual development expenditure	Conditional	Project-wise account coding
+Project sales	No	Sales register
+Units sold and available	No	Unit inventory
+Customer collection efficiency	No	Customer payment schedules
+Receivable aging	No	Customer subledger and due dates
+Physical construction completion	No	Certified construction progress
+Construction delays	No	Approved project schedule
+Budget variance	No	Approved budget
+Contractor commitments	No	Contract and purchase order register
+Forecast project profitability	No	Future sales and remaining cost estimates
+Estimated cost to complete	No	Quantity surveyor or project forecasts
+Future funding requirements	No	Forward-looking cash flow data
+IRR and NPV	No	Dated project cash flows and assumptions
+Loan covenant compliance	Partially	Facility agreements and applicable definitions
+
+Where the ERP already contains this information, direct integration can significantly reduce the number of Excel uploads.
+5. Recommended Board-level monthly MIS pack
+The application should automatically generate a consolidated management pack in the following sequence.
+Section	Report	Suggested pages
+1	Executive summary and management commentary	2
+2	Consolidated KPI scorecard	2
+3	Financial statements and variance analysis	4
+4	Cash flow and liquidity position	3
+5	Project portfolio performance	2
+6	Individual project performance	2 per project
+7	Sales and inventory performance	3
+8	Customer collection and receivables	3
+9	Construction progress and planning	3
+10	Budget, commitments and cost control	3
+11	Financing and debt covenants	2
+12	Forecasts and scenario analysis	3
+13	Risks and management action plan	2
+
+For a company with five active projects, this would produce an approximately 42-page detailed monthly management pack, with an additional option to generate a condensed 5–8 page executive report.
+6. Suggested management KPI thresholds
+The following thresholds can be used as initial configuration defaults. They should be adjustable based on project feasibility, risk appetite and management policies.
+
+Healthy
+
+Attention
+
+Critical
+
+Indicator	Green	Amber	Red
+Sales target achievement	≥100%	90–<100%	<90%
+Collection efficiency	≥95%	85–<95%	<85%
+Forecast cost overrun	≤2%	>2–5%	>5%
+Construction delay	≤2 pp	>2–5 pp	>5 pp
+Cost Performance Index	≥1.00	0.90–<1.00	<0.90
+Schedule Performance Index	≥1.00	0.90–<1.00	<0.90
+Overdue receivables	≤5%	>5–10%	>10%
+Debt service coverage	≥1.50x	1.20–<1.50x	<1.20x
+Cash runway	≥6 months	3–<6 months	<3 months
+Forecast margin erosion	≤1 pp	>1–3 pp	>3 pp
+
+pp = percentage points. These are illustrative management thresholds, not mandatory industry standards. Contractual financing covenants should always take precedence.
+7. Suggested interactive scenario planning functionality
+One of the most valuable features for a real estate developer would be the ability to assess the financial impact of changes before making management decisions.
+
+The following is a simple working illustration of how the project's forecast profitability simulator could function.
+Project profitability simulator
+Illustrative scenario · All amounts in OMR millionBase project sales value
+
+Base development cost
+
+
+Change in forecast sales value
+-5%
+
+
+
+-25%
++25%
+
+Change in development cost
++8%
+
+
+
+-15%
++30%
+
+Construction delay
+
+3 months
+
+
+
+
+Additional cost per month of delay (OMR M)
+
+Original project profitOMR 12.00M
+Margin: 24.00%
+Revised project profitOMR 6.01M
+Margin: 12.65%
+
+Impact on forecast project profit−OMR 5.99M
+49.9% decrease in original project profit
+Particulars	Original	Revised
+Sales value	50.00	47.50
+Development cost	38.00	41.49
+Project profit	12.00	6.01
+
+Reset assumptionsThis simplified model applies changes to total project sales and costs. The production application should apply sensitivities to eligible remaining sales and unincurred costs, incorporate dated cash flows and avoid double-counting delay-related costs.
+8. Recommended UI aesthetic modes
+Considering that the application will also be used for senior management and Board presentations, the visual presentation should be professional and customizable.
+Executive Navy & Gold
+
+
+Corporate White & Blue
+
+
+Midnight Dark
+
+
+Emerald Finance
+
+
+Graphite & Copper
+
+
+
+These are conceptual UI previews. I would make Executive Navy & Gold the default theme and allow individual users to select their preferred appearance.
+9. Recommended implementation priorities
+Although the master prompt covers a complete enterprise application, I would strongly recommend implementing it in phases rather than attempting to develop everything simultaneously.
+1
+
+Phase 1Financial MIS foundation
+
+Trial Balance upload, GL mapping, financial statements, actual versus budget, management dashboard and Excel/PDF reports.
+
+
+
+2
+
+Phase 2Sales and collection intelligence
+
+Unit inventory, sales register, customer payment plans, receivable aging and sales dashboards.
+
+
+
+3
+
+Phase 3Construction and project cost control
+
+Physical progress, project schedules, approved budgets, commitments, contractor certificates and variation orders.
+
+
+
+4
+
+Phase 4Treasury and project forecasting
+
+Rolling cash flows, financing requirements, project feasibility, IRR, NPV and scenario planning.
+
+
+
+5
+
+Phase 5Enterprise management intelligence
+
+AI commentary, risk management, automated MIS packs, approvals and advanced management analytics.
+
+
+
+6
+
+Phase 6Cross-platform production deployment
+
+Desktop packaging, native mobile options, ERP integrations, security validation and user acceptance testing.
+
+
+
+10. Recommended technology selection
+Unlike a conventional standalone Python desktop application, this application would benefit from a centralized database and a common backend because multiple departments will be contributing information.
+Component	Recommended technology
+Financial calculation engine	Python
+Backend application	FastAPI
+Web interface	React + TypeScript
+Desktop application	Tauri
+Mobile application	PWA initially, native wrapper subsequently
+Production database	PostgreSQL
+Excel processing	Pandas, Polars, OpenPyXL
+Charts and dashboards	Apache ECharts or equivalent
+PDF reports	ReportLab or HTML-to-PDF engine
+PowerPoint reports	Python-pptx
+AI analysis	Configurable AI API integration
+Deployment	Docker
+Hosting	Private cloud or company premises
+
+Proposed system architecture
+One source of validated data and one financial calculation engine across all platforms.
+11. Important recommendations before development
+From a finance and internal control perspective, I would make the following features non-negotiable.
+- Single source of truth: All dashboards and reports must use reconciled and approved data.
+- Permanent GL mapping: Finance should not be required to remap the Trial Balance every month.
+- Actual versus committed versus forecast: Actual accounting costs alone will not identify future project cost overruns.
+- Separate sales, revenue and collections: These represent three fundamentally different financial and commercial indicators.
+- Unrestricted versus restricted cash: A healthy bank balance does not necessarily mean that sufficient cash is available for operations.
+- Physical versus financial construction progress: High expenditure does not automatically indicate satisfactory construction progress.
+- Forecast at completion: Every project should continuously report expected final profitability, not merely profit recognized to date.
+- Historical MIS locking: Previously approved reports should not change automatically when new information is uploaded.
+- Complete drill-down: Every material financial figure must be traceable to its source.
+- AI with financial controls: AI should explain the numbers, but the verified calculation engine should calculate them.
+Final recommendation
+I would position this software as a product called RealEstate 360 – Financial & Project Intelligence System.
+
+Its primary purpose should go beyond explaining what happened during the previous month. It should enable management to understand what is likely to happen over the remaining life of each project, how much funding will be required, what the expected profitability will be, and where corrective action is necessary today.
+
+I have assumed a multi-company real estate development business operating principally in Oman, with OMR reporting, IFRS-based accounting and the possibility of future GCC expansion. The technology selection, sample dashboard figures, KPI thresholds, licensing module and proposed reporting structure are design recommendations rather than confirmed company requirements. The actual ERP structure, accounting policies, financing agreements and operational reporting formats should be validated during the initial development phase.

@@ -1,0 +1,5 @@
+ProjectCode,ProjectName,ContractedSalesOmrM,CollectionsOmrM,OverdueReceivablesOmrM,ActualIncurredCostOmrM,CommittedCostOmrM,EstimatedCostToCompleteOmrM,PhysicalProgressPct,PlannedProgressPct,SoldUnits,ReservedUnits,AvailableUnits,DebtDrawnOmrM,Dscr,DelayMonths,RiskRating
+PRJ-MRN,Marina Residences,34.500,26.400,0.850,25.900,5.200,7.100,82.0,83.0,268,18,34,11.800,1.52,1,AMBER
+PRJ-GRD,Garden Villas,24.100,18.200,0.400,11.600,6.500,9.100,56.0,51.0,152,12,16,5.800,1.95,0,GREEN
+PRJ-BZH,Business Heights,19.800,13.400,0.720,10.200,9.400,14.900,41.0,44.0,186,18,76,10.200,1.26,1,AMBER
+PRJ-PLM,Palm Waterfront,13.900,9.100,0.280,5.100,8.200,10.400,24.0,24.0,76,14,130,3.800,1.72,0,GREEN

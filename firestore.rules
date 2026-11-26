@@ -1,0 +1,273 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isNum(val) {
+      return val is int || val is float;
+    }
+
+    function isValidWorkspaceSettings(data, userId) {
+      return data.userId == userId &&
+             data.themeId in ['EXECUTIVE_NAVY_GOLD', 'CORPORATE_WHITE_BLUE', 'MIDNIGHT_DARK', 'EMERALD_FINANCE', 'GRAPHITE_COPPER'] &&
+             data.currencyCode in ['OMR', 'AED', 'SAR', 'USD'] &&
+             data.displayScale in ['ACTUAL', 'THOUSANDS', 'MILLIONS'] &&
+             isStr(data.activePeriod, 4, 20) &&
+             data.confidentialMode is bool &&
+             data.sampleDataLoaded is bool &&
+             data.activeRole in ['CEO', 'CFO', 'PROJECT_DIRECTOR', 'SALES_HEAD', 'AUDITOR'] &&
+             isNum(data.minLiquidityThresholdM) && data.minLiquidityThresholdM >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMisProject(data, userId) {
+      return data.userId == userId &&
+             isStr(data.code, 2, 32) &&
+             isStr(data.name, 2, 100) &&
+             isStr(data.entityName, 2, 120) &&
+             data.propertyType in ['RESIDENTIAL', 'COMMERCIAL', 'MIXED_USE', 'MASTER'] &&
+             data.projectStatus in ['ACTIVE', 'COMPLETED', 'PLANNING'] &&
+             isNum(data.gdvOmr) && data.gdvOmr >= 0 &&
+             isNum(data.contractedSalesOmr) && data.contractedSalesOmr >= 0 &&
+             isNum(data.collectionsOmr) && data.collectionsOmr >= 0 &&
+             isNum(data.overdueReceivablesOmr) && data.overdueReceivablesOmr >= 0 &&
+             isNum(data.approvedBudgetOmr) && data.approvedBudgetOmr >= 0 &&
+             isNum(data.actualIncurredCostOmr) && data.actualIncurredCostOmr >= 0 &&
+             isNum(data.committedCostOmr) && data.committedCostOmr >= 0 &&
+             isNum(data.estimatedCostToCompleteOmr) && data.estimatedCostToCompleteOmr >= 0 &&
+             isNum(data.physicalProgressPct) && data.physicalProgressPct >= 0 && data.physicalProgressPct <= 100 &&
+             isNum(data.plannedProgressPct) && data.plannedProgressPct >= 0 && data.plannedProgressPct <= 100 &&
+             isNum(data.certifiedProgressPct) && data.certifiedProgressPct >= 0 && data.certifiedProgressPct <= 100 &&
+             data.totalUnits is int && data.totalUnits >= 0 &&
+             data.soldUnits is int && data.soldUnits >= 0 &&
+             data.reservedUnits is int && data.reservedUnits >= 0 &&
+             data.availableUnits is int && data.availableUnits >= 0 &&
+             isNum(data.netSaleableAreaSqm) && data.netSaleableAreaSqm >= 0 &&
+             isNum(data.debtDrawnOmr) && data.debtDrawnOmr >= 0 &&
+             isNum(data.facilityLimitOmr) && data.facilityLimitOmr >= 0 &&
+             isNum(data.dscr) && data.dscr >= 0 &&
+             data.delayMonths is int && data.delayMonths >= 0 && data.delayMonths <= 120 &&
+             data.riskRating in ['RED', 'AMBER', 'GREEN'] &&
+             isStr(data.expectedHandover, 2, 40) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidGlMapping(data, userId) {
+      return data.userId == userId &&
+             isStr(data.glCode, 2, 32) &&
+             isStr(data.accountName, 2, 120) &&
+             data.statementSection in [
+               'PL_REVENUE', 'PL_COS', 'PL_OPEX', 'PL_FINANCE',
+               'BS_CASH_UNRESTRICTED', 'BS_CASH_RESTRICTED', 'BS_RECEIVABLE',
+               'BS_INVENTORY_WIP', 'BS_DEBT', 'BS_ADVANCE', 'BS_EQUITY'
+             ] &&
+             isStr(data.projectCode, 2, 32) &&
+             isStr(data.allocationRule, 2, 80) &&
+             data.mappingVersion is int && data.mappingVersion >= 1 &&
+             data.approved is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTbUpload(data, userId) {
+      return data.userId == userId &&
+             isStr(data.fileName, 2, 160) &&
+             isStr(data.reportingPeriod, 4, 20) &&
+             isStr(data.entityCode, 2, 40) &&
+             data.rowCount is int && data.rowCount >= 0 &&
+             isNum(data.totalDebitOmr) && data.totalDebitOmr >= 0 &&
+             isNum(data.totalCreditOmr) && data.totalCreditOmr >= 0 &&
+             data.unmappedCount is int && data.unmappedCount >= 0 &&
+             data.balanced is bool &&
+             data.status in ['VALIDATED', 'EXCEPTIONS', 'PUBLISHED'] &&
+             isStr(data.notes, 0, 500) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMisException(data, userId) {
+      return data.userId == userId &&
+             isStr(data.title, 2, 140) &&
+             isStr(data.projectName, 2, 100) &&
+             data.category in ['CONSTRUCTION', 'COST_OVERRUN', 'COLLECTION', 'COVENANT', 'LIQUIDITY', 'TB_RECON'] &&
+             data.severity in ['RED', 'AMBER', 'GREEN'] &&
+             isNum(data.financialImpactOmr) && data.financialImpactOmr >= 0 &&
+             isStr(data.description, 2, 500) &&
+             isStr(data.owner, 2, 80) &&
+             isStr(data.mitigationAction, 0, 500) &&
+             data.resolutionStatus in ['OPEN', 'IN_REVIEW', 'RESOLVED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidClosingPeriod(data, userId) {
+      return data.userId == userId &&
+             isStr(data.periodCode, 4, 20) &&
+             isStr(data.periodLabel, 3, 40) &&
+             data.workflowStatus in ['DRAFT', 'SUBMITTED', 'UNDER_REVIEW', 'RETURNED', 'APPROVED', 'PUBLISHED', 'LOCKED'] &&
+             data.completedSteps is int && data.completedSteps >= 0 && data.completedSteps <= 17 &&
+             data.totalSteps is int && data.totalSteps == 17 &&
+             isStr(data.controllerReviewer, 0, 80) &&
+             isStr(data.cfoApprover, 0, 80) &&
+             isStr(data.auditNote, 0, 500) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAiCommentary(data, userId) {
+      return data.userId == userId &&
+             isStr(data.periodCode, 4, 20) &&
+             isStr(data.title, 2, 140) &&
+             isStr(data.promptText, 2, 1000) &&
+             isStr(data.commentaryBody, 2, 8000) &&
+             isStr(data.editedNotes, 0, 2000) &&
+             data.approvalStatus in ['DRAFT', 'APPROVED', 'LOCKED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId}/config/{configId} {
+      allow get: if isOwner(userId) && isValidId(configId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(configId) &&
+                       incoming().keys().hasAll(['userId', 'themeId', 'currencyCode', 'displayScale', 'activePeriod', 'confidentialMode', 'sampleDataLoaded', 'activeRole', 'minLiquidityThresholdM', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'themeId', 'currencyCode', 'displayScale', 'activePeriod', 'confidentialMode', 'sampleDataLoaded', 'activeRole', 'minLiquidityThresholdM', 'createdAt', 'updatedAt']) &&
+                       isValidWorkspaceSettings(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(configId) &&
+                       isValidWorkspaceSettings(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['themeId', 'currencyCode', 'displayScale', 'activePeriod', 'confidentialMode', 'sampleDataLoaded', 'activeRole', 'minLiquidityThresholdM', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(configId);
+    }
+
+    match /users/{userId}/projects/{projectId} {
+      allow get: if isOwner(userId) && isValidId(projectId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(projectId) &&
+                       incoming().keys().hasAll(['userId', 'code', 'name', 'entityName', 'propertyType', 'projectStatus', 'gdvOmr', 'contractedSalesOmr', 'collectionsOmr', 'overdueReceivablesOmr', 'approvedBudgetOmr', 'actualIncurredCostOmr', 'committedCostOmr', 'estimatedCostToCompleteOmr', 'physicalProgressPct', 'plannedProgressPct', 'certifiedProgressPct', 'totalUnits', 'soldUnits', 'reservedUnits', 'availableUnits', 'netSaleableAreaSqm', 'debtDrawnOmr', 'facilityLimitOmr', 'dscr', 'delayMonths', 'riskRating', 'expectedHandover', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'code', 'name', 'entityName', 'propertyType', 'projectStatus', 'gdvOmr', 'contractedSalesOmr', 'collectionsOmr', 'overdueReceivablesOmr', 'approvedBudgetOmr', 'actualIncurredCostOmr', 'committedCostOmr', 'estimatedCostToCompleteOmr', 'physicalProgressPct', 'plannedProgressPct', 'certifiedProgressPct', 'totalUnits', 'soldUnits', 'reservedUnits', 'availableUnits', 'netSaleableAreaSqm', 'debtDrawnOmr', 'facilityLimitOmr', 'dscr', 'delayMonths', 'riskRating', 'expectedHandover', 'createdAt', 'updatedAt']) &&
+                       isValidMisProject(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(projectId) &&
+                       isValidMisProject(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['contractedSalesOmr', 'collectionsOmr', 'overdueReceivablesOmr', 'actualIncurredCostOmr', 'committedCostOmr', 'estimatedCostToCompleteOmr', 'physicalProgressPct', 'plannedProgressPct', 'certifiedProgressPct', 'soldUnits', 'reservedUnits', 'availableUnits', 'debtDrawnOmr', 'dscr', 'delayMonths', 'riskRating', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(projectId);
+    }
+
+    match /users/{userId}/gl_mappings/{mappingId} {
+      allow get: if isOwner(userId) && isValidId(mappingId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(mappingId) &&
+                       incoming().keys().hasAll(['userId', 'glCode', 'accountName', 'statementSection', 'projectCode', 'allocationRule', 'mappingVersion', 'approved', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'glCode', 'accountName', 'statementSection', 'projectCode', 'allocationRule', 'mappingVersion', 'approved', 'createdAt', 'updatedAt']) &&
+                       isValidGlMapping(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(mappingId) &&
+                       isValidGlMapping(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['statementSection', 'projectCode', 'allocationRule', 'mappingVersion', 'approved', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(mappingId);
+    }
+
+    match /users/{userId}/tb_uploads/{uploadId} {
+      allow get: if isOwner(userId) && isValidId(uploadId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(uploadId) &&
+                       incoming().keys().hasAll(['userId', 'fileName', 'reportingPeriod', 'entityCode', 'rowCount', 'totalDebitOmr', 'totalCreditOmr', 'unmappedCount', 'balanced', 'status', 'notes', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'fileName', 'reportingPeriod', 'entityCode', 'rowCount', 'totalDebitOmr', 'totalCreditOmr', 'unmappedCount', 'balanced', 'status', 'notes', 'createdAt', 'updatedAt']) &&
+                       isValidTbUpload(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(uploadId) &&
+                       isValidTbUpload(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['unmappedCount', 'balanced', 'status', 'notes', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(uploadId);
+    }
+
+    match /users/{userId}/exceptions/{exceptionId} {
+      allow get: if isOwner(userId) && isValidId(exceptionId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(exceptionId) &&
+                       incoming().keys().hasAll(['userId', 'title', 'projectName', 'category', 'severity', 'financialImpactOmr', 'description', 'owner', 'mitigationAction', 'resolutionStatus', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'title', 'projectName', 'category', 'severity', 'financialImpactOmr', 'description', 'owner', 'mitigationAction', 'resolutionStatus', 'createdAt', 'updatedAt']) &&
+                       isValidMisException(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(exceptionId) &&
+                       isValidMisException(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['severity', 'mitigationAction', 'resolutionStatus', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(exceptionId);
+    }
+
+    match /users/{userId}/closing_periods/{periodId} {
+      allow get: if isOwner(userId) && isValidId(periodId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(periodId) &&
+                       incoming().keys().hasAll(['userId', 'periodCode', 'periodLabel', 'workflowStatus', 'completedSteps', 'totalSteps', 'controllerReviewer', 'cfoApprover', 'auditNote', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'periodCode', 'periodLabel', 'workflowStatus', 'completedSteps', 'totalSteps', 'controllerReviewer', 'cfoApprover', 'auditNote', 'createdAt', 'updatedAt']) &&
+                       isValidClosingPeriod(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(periodId) &&
+                       isValidClosingPeriod(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         existing().workflowStatus != 'LOCKED' ||
+                         (incoming().workflowStatus == 'RETURNED' && incoming().auditNote.size() >= 10)
+                       ) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['workflowStatus', 'completedSteps', 'controllerReviewer', 'cfoApprover', 'auditNote', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(periodId);
+    }
+
+    match /users/{userId}/ai_commentary/{commentaryId} {
+      allow get: if isOwner(userId) && isValidId(commentaryId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(commentaryId) &&
+                       incoming().keys().hasAll(['userId', 'periodCode', 'title', 'promptText', 'commentaryBody', 'editedNotes', 'approvalStatus', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'periodCode', 'title', 'promptText', 'commentaryBody', 'editedNotes', 'approvalStatus', 'createdAt', 'updatedAt']) &&
+                       isValidAiCommentary(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(commentaryId) &&
+                       isValidAiCommentary(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       existing().approvalStatus != 'LOCKED' &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['editedNotes', 'approvalStatus', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(commentaryId);
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "entities": {
+    "WorkspaceSettings": {
+      "title": "WorkspaceSettings",
+      "description": "User workspace configuration for RealEstate 360 MIS",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "themeId": { "type": "string", "enum": ["EXECUTIVE_NAVY_GOLD", "CORPORATE_WHITE_BLUE", "MIDNIGHT_DARK", "EMERALD_FINANCE", "GRAPHITE_COPPER"] },
+        "currencyCode": { "type": "string", "enum": ["OMR", "AED", "SAR", "USD"] },
+        "displayScale": { "type": "string", "enum": ["ACTUAL", "THOUSANDS", "MILLIONS"] },
+        "activePeriod": { "type": "string" },
+        "confidentialMode": { "type": "boolean" },
+        "sampleDataLoaded": { "type": "boolean" },
+        "activeRole": { "type": "string", "enum": ["CEO", "CFO", "PROJECT_DIRECTOR", "SALES_HEAD", "AUDITOR"] },
+        "minLiquidityThresholdM": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "themeId", "currencyCode", "displayScale", "activePeriod", "confidentialMode", "sampleDataLoaded", "activeRole", "minLiquidityThresholdM", "createdAt", "updatedAt"]
+    },
+    "MisProject": {
+      "title": "MisProject",
+      "description": "Real estate development project metrics and financial state",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "entityName": { "type": "string" },
+        "propertyType": { "type": "string", "enum": ["RESIDENTIAL", "COMMERCIAL", "MIXED_USE", "MASTER"] },
+        "projectStatus": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "PLANNING"] },
+        "gdvOmr": { "type": "number" },
+        "contractedSalesOmr": { "type": "number" },
+        "collectionsOmr": { "type": "number" },
+        "overdueReceivablesOmr": { "type": "number" },
+        "approvedBudgetOmr": { "type": "number" },
+        "actualIncurredCostOmr": { "type": "number" },
+        "committedCostOmr": { "type": "number" },
+        "estimatedCostToCompleteOmr": { "type": "number" },
+        "physicalProgressPct": { "type": "number" },
+        "plannedProgressPct": { "type": "number" },
+        "certifiedProgressPct": { "type": "number" },
+        "totalUnits": { "type": "integer" },
+        "soldUnits": { "type": "integer" },
+        "reservedUnits": { "type": "integer" },
+        "availableUnits": { "type": "integer" },
+        "netSaleableAreaSqm": { "type": "number" },
+        "debtDrawnOmr": { "type": "number" },
+        "facilityLimitOmr": { "type": "number" },
+        "dscr": { "type": "number" },
+        "delayMonths": { "type": "integer" },
+        "riskRating": { "type": "string", "enum": ["RED", "AMBER", "GREEN"] },
+        "expectedHandover": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "code", "name", "entityName", "propertyType", "projectStatus", "gdvOmr", "contractedSalesOmr", "collectionsOmr", "overdueReceivablesOmr", "approvedBudgetOmr", "actualIncurredCostOmr", "committedCostOmr", "estimatedCostToCompleteOmr", "physicalProgressPct", "plannedProgressPct", "certifiedProgressPct", "totalUnits", "soldUnits", "reservedUnits", "availableUnits", "netSaleableAreaSqm", "debtDrawnOmr", "facilityLimitOmr", "dscr", "delayMonths", "riskRating", "expectedHandover", "createdAt", "updatedAt"]
+    },
+    "GlMapping": {
+      "title": "GlMapping",
+      "description": "Reusable GL account mapping rule",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "glCode": { "type": "string" },
+        "accountName": { "type": "string" },
+        "statementSection": { "type": "string" },
+        "projectCode": { "type": "string" },
+        "allocationRule": { "type": "string" },
+        "mappingVersion": { "type": "integer" },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "glCode", "accountName", "statementSection", "projectCode", "allocationRule", "mappingVersion", "approved", "createdAt", "updatedAt"]
+    },
+    "TbUpload": {
+      "title": "TbUpload",
+      "description": "Trial Balance upload audit & validation summary",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "reportingPeriod": { "type": "string" },
+        "entityCode": { "type": "string" },
+        "rowCount": { "type": "integer" },
+        "totalDebitOmr": { "type": "number" },
+        "totalCreditOmr": { "type": "number" },
+        "unmappedCount": { "type": "integer" },
+        "balanced": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["VALIDATED", "EXCEPTIONS", "PUBLISHED"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fileName", "reportingPeriod", "entityCode", "rowCount", "totalDebitOmr", "totalCreditOmr", "unmappedCount", "balanced", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "MisException": {
+      "title": "MisException",
+      "description": "Management exception alert and risk register entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "projectName": { "type": "string" },
+        "category": { "type": "string", "enum": ["CONSTRUCTION", "COST_OVERRUN", "COLLECTION", "COVENANT", "LIQUIDITY", "TB_RECON"] },
+        "severity": { "type": "string", "enum": ["RED", "AMBER", "GREEN"] },
+        "financialImpactOmr": { "type": "number" },
+        "description": { "type": "string" },
+        "owner": { "type": "string" },
+        "mitigationAction": { "type": "string" },
+        "resolutionStatus": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "projectName", "category", "severity", "financialImpactOmr", "description", "owner", "mitigationAction", "resolutionStatus", "createdAt", "updatedAt"]
+    },
+    "ClosingPeriod": {
+      "title": "ClosingPeriod",
+      "description": "Monthly MIS closing workflow and approval state",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "periodCode": { "type": "string" },
+        "periodLabel": { "type": "string" },
+        "workflowStatus": { "type": "string", "enum": ["DRAFT", "SUBMITTED", "UNDER_REVIEW", "RETURNED", "APPROVED", "PUBLISHED", "LOCKED"] },
+        "completedSteps": { "type": "integer" },
+        "totalSteps": { "type": "integer" },
+        "controllerReviewer": { "type": "string" },
+        "cfoApprover": { "type": "string" },
+        "auditNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "periodCode", "periodLabel", "workflowStatus", "completedSteps", "totalSteps", "controllerReviewer", "cfoApprover", "auditNote", "createdAt", "updatedAt"]
+    },
+    "AiCommentary": {
+      "title": "AiCommentary",
+      "description": "AI-generated and management-approved executive commentary",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "periodCode": { "type": "string" },
+        "title": { "type": "string" },
+        "promptText": { "type": "string" },
+        "commentaryBody": { "type": "string" },
+        "editedNotes": { "type": "string" },
+        "approvalStatus": { "type": "string", "enum": ["DRAFT", "APPROVED", "LOCKED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "periodCode", "title", "promptText", "commentaryBody", "editedNotes", "approvalStatus", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/config/{configId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSettings" },
+      "description": "User workspace preferences and MIS configuration"
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/MisProject" },
+      "description": "Real estate development projects owned by the signed-in user"
+    },
+    "/users/{userId}/gl_mappings/{mappingId}": {
+      "schema": { "$ref": "#/entities/GlMapping" },
+      "description": "Reusable GL account mapping definitions"
+    },
+    "/users/{userId}/tb_uploads/{uploadId}": {
+      "schema": { "$ref": "#/entities/TbUpload" },
+      "description": "Uploaded Trial Balance validation summaries"
+    },
+    "/users/{userId}/exceptions/{exceptionId}": {
+      "schema": { "$ref": "#/entities/MisException" },
+      "description": "Risk register and management exception alerts"
+    },
+    "/users/{userId}/closing_periods/{periodId}": {
+      "schema": { "$ref": "#/entities/ClosingPeriod" },
+      "description": "Monthly MIS closing and approval workflow records"
+    },
+    "/users/{userId}/ai_commentary/{commentaryId}": {
+      "schema": { "$ref": "#/entities/AiCommentary" },
+      "description": "AI-assisted executive commentary and Board notes"
+    }
+  }
+}

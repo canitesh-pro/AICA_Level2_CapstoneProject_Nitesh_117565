@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">RealEstate 360</string>
+    <string name="app_subtitle">Financial &amp; Project Intelligence System</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="sample_data_banner">Illustrative Sample Dataset (Fictional Oman Portfolio) · Replace via Data Centre</string>
+    <string name="data_not_available">Data not available</string>
+    <string name="not_applicable">N/A</string>
+    <string name="nav_executive">Executive</string>
+    <string name="nav_financials">Financials</string>
+    <string name="nav_portfolio">Portfolio</string>
+    <string name="nav_simulator">Simulator</string>
+    <string name="nav_ai_analyst">AI Analyst</string>
+</resources>

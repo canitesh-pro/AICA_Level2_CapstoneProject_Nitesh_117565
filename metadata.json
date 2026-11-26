@@ -1,0 +1,6 @@
+{
+  "name": "RealEstate 360",
+  "description": "Integrated Financial, Commercial, Construction and Project Performance Monthly MIS for Real Estate Developers",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
